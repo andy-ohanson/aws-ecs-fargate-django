@@ -1,12 +1,14 @@
 # Django on AWS ECS Fargate
 
+[![Django and container checks](https://github.com/andy-ohanson/aws-ecs-fargate-django/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/andy-ohanson/aws-ecs-fargate-django/actions/workflows/ci.yml)
+
 I containerized a Django movie application and deployed it on Amazon Elastic Container Service (ECS) with Fargate. An internet-facing Application Load Balancer (ALB) routed requests to **two healthy tasks in two Availability Zones**. I investigated an HTTP 400 response, revised the task configuration and verified the application through the load balancer.
 
 [Service status](evidence/service.png) · [Healthy targets](evidence/target-health.png) · [Zone placement](evidence/zones.png) · [Health response](evidence/health.png)
 
-The December 2026 lab covered Docker packaging, ECS task definitions, network routing, health checks and CloudWatch logging. The application came from a course project. This repository pairs the original deployment evidence with a [separate local demo](docs/deployment.md#application-provenance) written for the portfolio.
+The December 2026 AWS lab used a course application. The screenshots and architecture below document that deployment. This repository contains an [independently developed Django demo](docs/deployment.md#application-provenance) with its own schema and container configuration. GitHub Actions tests the demo on a temporary Ubuntu runner without deploying to AWS.
 
-## Architecture
+## Historical AWS architecture
 
 ```mermaid
 flowchart LR
@@ -24,7 +26,7 @@ flowchart LR
 
 The diagram describes the historical deployment. Each task had its own database. The target group checked `/health/` on port 8000 and routed application traffic to healthy targets. The container also had its own loopback probe.
 
-## Quick start
+## Quick start for the independent demo
 
 From the repository root, use Docker with the Compose v2 plugin, Python 3.12 and an available local port 8000. Generate a key for this shell session. The example file lists the supported settings without a secret.
 
@@ -52,7 +54,7 @@ In Windows PowerShell, use `curl.exe`. Expect `{"status": "healthy", "service": 
 
 Run `docker compose down` before closing the shell. This removes the container and its SQLite database. The local build uses no AWS services.
 
-## Implementation and verified outcomes
+## Historical deployment results
 
 | Step | What I checked | Historical evidence |
 | --- | --- | --- |
@@ -62,7 +64,11 @@ Run `docker compose down` before closing the shell. This removes the container a
 | Observe | CloudWatch recorded startup, migration processing and a successful initial content-types migration. | [Startup logs](evidence/startup.png) |
 | Verify | The ALB served the movie page and the health endpoint returned the expected JSON. | [Application](evidence/application.png) · [Health](evidence/health.png) |
 
-**Local verification** — All 10 Django tests passed on Windows. The Dockerfile and Compose configuration passed static checks. The container build and GitHub Actions run remain unverified.
+## Demo verification
+
+**10/10 Django tests passed** locally on Windows and again on Ubuntu in GitHub Actions. The [Ubuntu job](https://github.com/andy-ohanson/aws-ecs-fargate-django/actions/runs/52364656941/job/161965138426) validated Docker Compose, built the image and started the container. The container reached healthy status and ran as **non-root UID 10001**.
+
+The smoke tests confirmed that `/health/` returned healthy JSON, the homepage displayed the movie catalog and `/api/movies/` returned an empty list on a fresh database. [Detailed verification](docs/verification.md)
 
 ## Troubleshooting
 
