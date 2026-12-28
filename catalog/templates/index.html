@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie catalog</title>
+</head>
+<body>
+  <main>
+    <h1>Movie catalog</h1>
+    <ul>
+      {% for movie in movies %}
+        <li><a href="{% url 'detail' movie.pk %}">{{ movie.title }}</a> ({{ movie.year }})</li>
+      {% empty %}
+        <li>No movies yet. Add one through the admin site.</li>
+      {% endfor %}
+    </ul>
+    <a href="{% url 'movie-list' %}">Catalog API</a>
+    <a href="{% url 'admin:index' %}">Admin</a>
+  </main>
+</body>
+</html>

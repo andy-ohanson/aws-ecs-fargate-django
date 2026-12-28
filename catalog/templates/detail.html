@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ movie.title }}</title>
+</head>
+<body>
+  <main>
+    <a href="{% url 'index' %}">All movies</a>
+    <h1>{{ movie.title }} ({{ movie.year }})</h1>
+    <p>Rating {{ movie.rating }}/10</p>
+    <p>{{ movie.description }}</p>
+  </main>
+</body>
+</html>

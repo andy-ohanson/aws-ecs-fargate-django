@@ -1,0 +1,29 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.aws/
+# Local runtime files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+/var/
+/staticfiles/
+.coverage
+.pytest_cache/
+*.log
+# Private originals and editor files
+incoming/
+*.zip
+*.pdf
+*.docx
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

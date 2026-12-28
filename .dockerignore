@@ -1,0 +1,15 @@
+**
+!requirements.txt
+!manage.py
+!entrypoint.sh
+!config/
+!config/*.py
+!catalog/
+!catalog/*.py
+!catalog/migrations/
+!catalog/migrations/*.py
+!catalog/templates/
+!catalog/templates/*.html
+**/__pycache__/
+**/*.pyc
+catalog/tests.py
